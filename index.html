@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerar Sensi</title>
+<style>
+  /* Fundo e corpo */
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  /* Tela inicial */
+  #tela-inicial, #tela-gerar, #tela-sensi {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: all 0.5s ease;
+  }
+
+  /* Neon animado */
+  .neon-text {
+    font-size: 3em;
+    color: #0ff;
+    text-shadow:
+      0 0 5px #0ff,
+      0 0 10px #0ff,
+      0 0 20px #0ff,
+      0 0 40px #0ff;
+    cursor: pointer;
+    padding: 20px 50px;
+    border: 2px solid #0ff;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+  }
+
+  .neon-text:hover {
+    text-shadow:
+      0 0 10px #0ff,
+      0 0 20px #0ff,
+      0 0 30px #0ff,
+      0 0 50px #0ff;
+    box-shadow: 0 0 20px #0ff;
+  }
+
+  input[type="text"] {
+    font-size: 1.5em;
+    padding: 10px;
+    border: 2px solid #0ff;
+    border-radius: 8px;
+    background: #000;
+    color: #0ff;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  button {
+    font-size: 1.5em;
+    padding: 15px 30px;
+    margin: 10px;
+    border: 2px solid #0ff;
+    border-radius: 8px;
+    background: #000;
+    color: #0ff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    box-shadow: 0 0 20px #0ff;
+  }
+
+  /* Sensi gerada */
+  #sensi-output {
+    font-size: 1.8em;
+    text-align: center;
+    margin-top: 20px;
+    color: #ff0;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Tela inicial -->
+<div id="tela-inicial">
+  <div class="neon-text" id="start-btn">Gerar Sensi</div>
+</div>
+
+<!-- Tela de input do nome -->
+<div id="tela-gerar" style="display:none;">
+  <div class="neon-text" style="margin-bottom: 20px;">Digite seu nome do celular</div>
+  <input type="text" id="player-name" placeholder="Seu nome aqui">
+  <button id="prosseguir-btn">Prosseguir</button>
+</div>
+
+<!-- Tela de escolha de sensi -->
+<div id="tela-sensi" style="display:none;">
+  <div class="neon-text" style="margin-bottom: 30px;">Escolha a sensibilidade</div>
+  <button id="btn-100-150">100 a 150</button>
+  <button id="btn-160-200">160 a 200</button>
+  <div id="sensi-output"></div>
+</div>
+
+<script>
+  const startBtn = document.getElementById('start-btn');
+  const telaInicial = document.getElementById('tela-inicial');
+  const telaGerar = document.getElementById('tela-gerar');
+  const prosseguirBtn = document.getElementById('prosseguir-btn');
+  const telaSensi = document.getElementById('tela-sensi');
+  const btn100 = document.getElementById('btn-100-150');
+  const btn160 = document.getElementById('btn-160-200');
+  const sensiOutput = document.getElementById('sensi-output');
+  const playerNameInput = document.getElementById('player-name');
+
+  // Ir para tela de input do nome
+  startBtn.addEventListener('click', () => {
+    telaInicial.style.display = 'none';
+    telaGerar.style.display = 'flex';
+  });
+
+  // Ir para tela de escolha de sensi
+  prosseguirBtn.addEventListener('click', () => {
+    if(playerNameInput.value.trim() === "") {
+      alert("Digite seu nome!");
+      return;
+    }
+    telaGerar.style.display = 'none';
+    telaSensi.style.display = 'flex';
+  });
+
+  // Gerar sensi completa
+  function gerarSensi(min, max) {
+    const pontoVermelho = (Math.random() * (max - min) + min).toFixed(1);
+    const x2 = (Math.random() * (max - min) + min).toFixed(1);
+    const x4 = (Math.random() * (max - min) + min).toFixed(1);
+    const awm = (Math.random() * (max - min) + min).toFixed(1);
+    const olhadinha = (Math.random() * (max - min) + min).toFixed(1);
+
+    sensiOutput.innerHTML = `
+      <p><strong>Jogador:</strong> ${playerNameInput.value}</p>
+      <p><strong>Ponto Vermelho:</strong> ${pontoVermelho}</p>
+      <p><strong>2x:</strong> ${x2}</p>
+      <p><strong>4x:</strong> ${x4}</p>
+      <p><strong>AWM:</strong> ${awm}</p>
+      <p><strong>Olhadinha:</strong> ${olhadinha}</p>
+    `;
+  }
+
+  btn100.addEventListener('click', () => gerarSensi(100, 150));
+  btn160.addEventListener('click', () => gerarSensi(160, 200));
+
+</script>
+
+</body>
+  </html>
